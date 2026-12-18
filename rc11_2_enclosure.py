@@ -118,6 +118,18 @@ box = box.cut(cq.Workplane("XZ").workplane(offset=-(Y0 + 1)).center(GLAND_X, Z_P
 groove = prism(WALL / 2 + SEAL_W / 2, H - SEAL_D, SEAL_D + 1).cut(prism(WALL / 2 - SEAL_W / 2, H - SEAL_D - 1, SEAL_D + 3))
 box = box.cut(groove)
 
+# variant without outside ears (fits 210 x 210 beds): 4 countersunk M4 holes in the floor,
+# screwed from the inside before the board is fitted; flush heads, so nothing under the board path
+FLOOR_HOLES = [(50.0, 55.0), (150.0, 55.0), (50.0, 140.0), (150.0, 140.0)]
+CSK_D, CSK_HOLE = 8.4, 4.4          # M4 countersunk (ISO 10642 / DIN 7991)
+box_no_ears = box
+for (hx, hy) in FLOOR_HOLES:
+    box_no_ears = box_no_ears.cut(cq.Workplane("XY").workplane(offset=-1).center(hx, hy)
+                                  .circle(CSK_HOLE / 2).extrude(FLOOR + 2))
+    csk_h = (CSK_D - CSK_HOLE) / 2   # 90 deg countersink
+    box_no_ears = box_no_ears.cut(cq.Workplane("XY").workplane(offset=FLOOR - csk_h).center(hx, hy)
+                                  .circle(CSK_HOLE / 2).workplane(offset=csk_h + 0.01).circle(CSK_D / 2).loft())
+
 # mounting ears (bottom, left and right) with 5.5 mm slots
 for ex, sgn in [(OX0, -1), (OX1, 1)]:
     for ey in [Y0 + 25, Y1 - 25]:
@@ -181,6 +193,7 @@ def export(shape, name):
 
 if __name__ == "__main__":
     export(box, "RC11-2_boitier")
+    export(box_no_ears, "RC11-2_boitier_sans_pattes")
     export(lid_print, "RC11-2_couvercle")
     export(clamp_print, "RC11-2_bride_arriere_x2")
     export(coupon_print, "RC11-2_test_decoupe_AMPSEAL")

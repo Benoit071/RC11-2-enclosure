@@ -10,7 +10,7 @@ Les cotes sont tirées du fichier KiCad `RC11.kicad_pcb` du dépôt d'origine.
 
 | Dossier | Contenu |
 |---|---|
-| `stl/` | Pièces à imprimer (boîtier, couvercle, bride arrière ×2, pièce de test AMPSEAL) |
+| `stl/` | Pièces à imprimer (boîtier avec ou sans pattes, couvercle, bride arrière ×2, pièce de test AMPSEAL) |
 | `step/` | Les mêmes pièces au format STEP |
 | `rc11_2_enclosure.py` | Script CadQuery paramétrique qui génère tout (`python3 rc11_2_enclosure.py` → `build/`) |
 | `officiel_v7/` | Boîtier officiel « RC11 box v7 » du dépôt d'origine (STEP + conversion STL) |
@@ -24,6 +24,20 @@ Les cotes sont tirées du fichier KiCad `RC11.kicad_pcb` du dépôt d'origine.
 - Trou Ø20,5 à l'arrière pour un presse-étoupe M20 (câble Ethernet).
 - Gorge pour cordon d'étanchéité Ø2 mm, couvercle fixé par 6 vis M3 dans inserts à chaud.
 - Encombrement : 204 × 178 × 61 mm avec pattes de fixation.
+
+## Deux versions du boîtier
+
+| Fichier | Empreinte | Fixation |
+|---|---|---|
+| `RC11-2_boitier.stl` | 204 × 178 mm | 4 pattes extérieures, trous oblongs Ø5,5 |
+| `RC11-2_boitier_sans_pattes.stl` | **186 × 178 mm** (plateau 210 × 210) | 4 trous fraisés M4 dans le fond |
+
+Version sans pattes : visser le boîtier (vis M4 tête fraisée, ISO 10642) **avant** d'installer la carte ;
+les têtes affleurent le fond et ne gênent pas le glissement de la carte. Mettre une goutte de silicone
+ou une rondelle d'étanchéité sous chaque tête si le boîtier est exposé aux projections.
+Entraxe des trous : 100 × 85 mm.
+
+![Version sans pattes](images/apercu_sans_pattes.png)
 
 ## Avant d'imprimer le boîtier
 
